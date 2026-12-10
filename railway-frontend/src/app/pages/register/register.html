@@ -1,0 +1,69 @@
+
+<div class="auth-container">
+
+  <div class="auth-card">
+
+    <h2>Railway Reservation</h2>
+
+    <h3>Create Passenger Account</h3>
+
+    <form (ngSubmit)="register()">
+
+      <label>Full Name</label>
+
+      <input
+        type="text"
+        name="full_name"
+        [(ngModel)]="full_name"
+        required
+      />
+
+      <label>Email</label>
+
+      <input
+        type="email"
+        name="email"
+        [(ngModel)]="email"
+        required
+      />
+
+      <label>Password</label>
+
+      <input
+        type="password"
+        name="password"
+        [(ngModel)]="password"
+        minlength="8"
+        required
+      />
+
+      <label>Phone Number</label>
+
+      <input
+        type="tel"
+        name="phone"
+        [(ngModel)]="phone"
+      />
+
+      <p class="error" *ngIf="error">
+        {{ error }}
+      </p>
+
+      <p class="success" *ngIf="success">
+        {{ success }}
+      </p>
+
+      <button type="submit">
+        Register
+      </button>
+
+    </form>
+
+    <p>
+      Already registered?
+      <a routerLink="/login">Login</a>
+    </p>
+
+  </div>
+
+</div>

@@ -1,0 +1,195 @@
+<!-- PROFESSIONAL HEADER -->
+
+<header class="main-header">
+
+  <div class="header-container">
+
+    <!-- LOGO -->
+
+    <a routerLink="/home" class="brand">
+
+      <div class="brand-icon">
+        🚆
+      </div>
+
+      <div class="brand-text">
+
+        <h2>RailConnect</h2>
+
+        <span>Railway Reservation System</span>
+
+      </div>
+
+    </a>
+
+
+    <!-- NAVIGATION -->
+
+    <nav class="nav-menu">
+
+      <a
+        routerLink="/home"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{exact:true}">
+
+        Home
+
+      </a>
+
+      <a
+        routerLink="/booking"
+        fragment="search"
+        >
+
+        Search Trains
+
+      </a>
+
+      <a
+        routerLink="/my-booking"
+        routerLinkActive="active">
+
+        My Bookings
+
+      </a>
+
+      <a
+        routerLink="/pnr-status"
+        routerLinkActive="active">
+
+        PNR Status
+
+      </a>
+
+    </nav>
+
+
+    <!-- USER PROFILE -->
+
+    <div class="profile-container">
+
+      <button
+        type="button"
+        class="profile-btn"
+        (click)="toggleUserMenu()">
+
+        <div class="profile-avatar">
+
+          {{ userName.charAt(0).toUpperCase() }}
+
+        </div>
+
+        <span>{{ userName }}</span>
+
+        <span class="dropdown-arrow">
+
+          {{ userMenuOpen ? '▲' : '▼' }}
+
+        </span>
+
+      </button>
+
+
+      <!-- PROFILE DROPDOWN -->
+
+      <div
+        class="profile-dropdown"
+        *ngIf="userMenuOpen">
+
+        <div class="dropdown-user">
+
+          <div class="profile-avatar large">
+
+            {{ userName.charAt(0).toUpperCase() }}
+
+          </div>
+
+          <div>
+
+            <strong>{{ userName }}</strong>
+
+            <span>Railway Passenger</span>
+
+          </div>
+
+        </div>
+
+        <hr>
+
+        <a
+          routerLink="/my-booking"
+          (click)="closeUserMenu()">
+
+          📋 My Bookings
+
+        </a>
+
+        <a
+          routerLink="/pnr-status"
+          (click)="closeUserMenu()">
+
+          🎫 Check PNR Status
+
+        </a>
+
+        <hr>
+
+        <a
+          class="logout-btn"
+          routerLink="/login"
+          (click)="logout()">
+
+         ↪ Login/ Logout
+
+        
+      </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</header>
+
+ <div class="page-navigation">
+
+  <button
+    type="button"
+    (click)="goBack()"
+    title="Go Back"
+    aria-label="Go Back">
+    &#8592;
+  </button>
+
+  <button
+    type="button"
+    (click)="goForward()"
+    title="Go Forward"
+    aria-label="Go Forward">
+    &#8594;
+  </button>
+
+</div>
+<!-- DYNAMIC PAGE CONTENT -->
+
+<main class="main-content">
+
+  <router-outlet></router-outlet>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer class="main-footer">
+
+  <p>
+    © 2026 RailConnect | Railway Reservation System
+  </p>
+
+  <p>
+    Making your railway journey easier and comfortable.
+  </p>
+
+</footer>

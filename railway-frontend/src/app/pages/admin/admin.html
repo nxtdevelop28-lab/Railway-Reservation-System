@@ -1,0 +1,26 @@
+
+<div class="admin-container">
+
+  <h2>Railway Administration</h2>
+
+  <p>Welcome to the Train Management Dashboard.</p>
+
+  <div class="admin-grid">
+
+    <a
+      *ngFor="let item of menu"
+      [routerLink]="item.url"
+      class="admin-card">
+
+      <span>{{ item.icon }}</span>
+
+      <h3>{{ item.name }}</h3>
+
+      <p>Open management module</p>
+
+    </a>
+
+  </div>
+  
+
+</div>

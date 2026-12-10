@@ -1,0 +1,166 @@
+
+.pnr-container {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+.pnr-search-card,
+.booking-result {
+  background: #ffffff;
+  padding: 28px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  margin-bottom: 25px;
+}
+
+.pnr-search-card {
+  text-align: center;
+
+  h2 {
+    color: #173b67;
+  }
+
+  p {
+    color: #64748b;
+  }
+}
+
+.search-form {
+  display: flex;
+  max-width: 550px;
+  margin: 25px auto 0;
+  gap: 10px;
+
+  input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    outline: none;
+
+    &:focus {
+      border-color: #2563eb;
+    }
+  }
+
+  button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 7px;
+    background: #173b67;
+    color: white;
+    cursor: pointer;
+  }
+
+  button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.error-message {
+  color: #dc2626 !important;
+  margin-top: 15px;
+}
+
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+
+  h2 {
+    color: #173b67;
+  }
+}
+
+.confirmed,
+.cancelled,
+.pending {
+  padding: 8px 15px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+.confirmed {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.cancelled {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.booking-info {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  background: #f1f5f9;
+  padding: 20px;
+  border-radius: 8px;
+  margin: 25px 0;
+
+  div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  span {
+    color: #64748b;
+    font-size: 13px;
+  }
+
+  strong {
+    color: #173b67;
+  }
+}
+
+.booking-result h3 {
+  color: #173b67;
+  margin-bottom: 18px;
+}
+
+.table-container {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+
+  th,
+  td {
+    padding: 13px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  th {
+    background: #f1f5f9;
+    color: #173b67;
+  }
+}
+
+@media (max-width: 650px) {
+  .search-form {
+    flex-direction: column;
+  }
+
+  .booking-info {
+    grid-template-columns: 1fr;
+  }
+
+  .result-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,194 @@
+
+<div class="home-container">
+
+  <div class="hero-section">
+    <h1>Railway Reservation System</h1>
+    <p>Search trains and book your journey easily.</p>
+  </div>
+
+  <div class="search-card">
+
+    <h2>Search Trains</h2>
+
+    <div class="search-grid">
+
+      <div class="form-group">
+        <label>From Station</label>
+
+        <input
+          type="text"
+          [(ngModel)]="source"
+          (ngModelChange)="onSourceChange($event)"
+          placeholder="Enter station name or code"
+          autocomplete="off"
+        />
+
+        <div class="suggestions" *ngIf="sourceStations.length">
+
+          <button
+            type="button"
+            *ngFor="let station of sourceStations"
+            (click)="selectSource(station)">
+
+            <strong>{{ station.station_name }}</strong>
+            <span>{{ station.station_code }} - {{ station.city }}</span>
+
+          </button>
+
+        </div>
+      </div>
+
+      <div class="swap-container">
+        <button
+          type="button"
+          class="swap-btn"
+          (click)="swapStations()"
+          title="Swap stations">
+          ⇄
+        </button>
+      </div>
+
+      <div class="form-group">
+        <label>To Station</label>
+
+        <input
+          type="text"
+          [(ngModel)]="destination"
+          (ngModelChange)="onDestinationChange($event)"
+          placeholder="Enter destination station"
+          autocomplete="off"
+        />
+
+        <div class="suggestions" *ngIf="destinationStations.length">
+
+          <button
+            type="button"
+            *ngFor="let station of destinationStations"
+            (click)="selectDestination(station)">
+
+            <strong>{{ station.station_name }}</strong>
+            <span>{{ station.station_code }} - {{ station.city }}</span>
+
+          </button>
+
+        </div>
+      </div>
+
+      <div class="form-group date-group">
+        <label>Journey Date</label>
+
+        <input
+          type="date"
+          [(ngModel)]="journeyDate"
+          [min]="getMinimumDate()"
+        />
+      </div>
+
+    </div>
+
+    <p class="error-message" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </p>
+
+    <button
+      class="search-btn"
+      (click)="searchTrains()"
+      [disabled]="loading">
+
+      {{ loading ? 'Searching...' : 'Search Trains' }}
+
+    </button>
+
+  </div>
+
+  
+<div class="results-section" *ngIf="searched">
+
+  <h2>Available Trains</h2>
+
+  <div *ngIf="trains.length === 0" class="no-results">
+    No trains found for your selected journey.
+  </div>
+
+  <div class="train-card" *ngFor="let train of trains">
+
+    <!-- Train Header -->
+    <div class="train-header">
+
+      <div>
+        <h3>{{ train.train_name }}</h3>
+        <span>Train No: {{ train.train_number }}</span>
+      </div>
+
+    </div>
+
+    <!-- Journey Details -->
+    <div class="train-details">
+
+      <div>
+        <strong>
+          {{ train.source.departure_time || 'N/A' }}
+        </strong>
+
+        <p>{{ train.source.station_name }}</p>
+        <small>{{ train.source.station_code }}</small>
+      </div>
+
+      <div class="route-line">
+        ━━━━━━━━━
+      </div>
+
+      <div>
+        <strong>
+          {{ train.destination.arrival_time || 'N/A' }}
+        </strong>
+
+        <p>{{ train.destination.station_name }}</p>
+        <small>{{ train.destination.station_code }}</small>
+      </div>
+
+    </div>
+
+    <!-- Available Travel Classes -->
+    <div class="class-section">
+
+      <h4>Available Travel Classes</h4>
+
+      <div
+        class="class-card"
+        *ngFor="let item of train.classes">
+
+        <div>
+          <span>Travel Class</span>
+          <strong>{{ item.travel_class }}</strong>
+        </div>
+
+        <div>
+          <span>Available Seats</span>
+          <strong>{{ item.available_seats }}</strong>
+        </div>
+
+        <div>
+          <span>Fare</span>
+          <strong>₹{{ item.fare }}</strong>
+        </div>
+
+        <button
+          type="button"
+          (click)="bookTrain(train, item)"
+          [disabled]="item.available_seats <= 0">
+
+          {{ item.available_seats > 0 ? 'Book Now' : 'Sold Out' }}
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+</div>

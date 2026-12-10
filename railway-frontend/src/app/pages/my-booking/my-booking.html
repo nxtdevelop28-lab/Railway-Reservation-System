@@ -1,0 +1,252 @@
+<div class="bookings-container">
+
+  <!-- PAGE HEADER -->
+
+  <div class="page-heading">
+
+    <div>
+      <h1>My Bookings</h1>
+
+      <p>
+        Welcome back, {{ userName }}!
+        Manage your railway journeys and tickets.
+      </p>
+    </div>
+
+    <button type="button" class="add-refresh-btn" (click)="loadBooking()">
+      Refresh
+    </button>
+
+    <button
+      class="search-btn"
+      (click)="searchTrains()">
+
+      + Book New Ticket
+
+    </button>
+
+  </div>
+
+
+  <!-- BOOKING STATISTICS -->
+
+  <div class="stats-grid">
+
+    <div class="stat-card">
+
+      <div class="stat-icon blue">🎫</div>
+
+      <div>
+        <h2>{{ bookings.length }}</h2>
+        <p>Total Bookings</p>
+      </div>
+
+    </div>
+
+    <div class="stat-card">
+
+      <div class="stat-icon green">✓</div>
+
+      <div>
+        <h2>{{ confirmedCount }}</h2>
+        <p>Confirmed</p>
+      </div>
+
+    </div>
+
+    <div class="stat-card">
+
+      <div class="stat-icon purple">🚆</div>
+
+      <div>
+        <h2>{{ completedCount }}</h2>
+        <p>Completed</p>
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ERROR -->
+
+  <div class="error-message" *ngIf="errorMessage">
+
+    {{ errorMessage }}
+
+    <button (click)="loadBookings()">
+      Retry
+    </button>
+
+  </div>
+
+
+  <!-- NO BOOKINGS -->
+
+  <div
+    class="empty-state"
+    *ngIf="!loading && !errorMessage && bookings.length === 0">
+
+    <div class="empty-icon">🚆</div>
+
+    <h2>No Bookings Found</h2>
+
+    <p>
+      You haven't booked any railway tickets yet.
+    </p>
+
+    <button
+      class="search-btn"
+      (click)="searchTrains()">
+
+      Search Trains
+
+    </button>
+
+  </div>
+
+
+  <!-- BOOKING HISTORY -->
+
+  <div
+    class="booking-list">
+    <h2>Your Travel History</h2>
+
+    <div
+      class="booking-card"
+      *ngFor="let booking of bookings">
+
+      <!-- BOOKING HEADER -->
+
+      <div class="booking-header">
+
+        <div>
+
+          <h3>{{ booking.train_name }}</h3>
+
+          <span>
+            Train No: {{ booking.train_number }}
+          </span>
+
+        </div>
+
+        <span
+          class="status-badge"
+          [ngClass]="booking.booking_status.toLowerCase()">
+
+          {{ booking.booking_status }}
+
+        </span>
+
+      </div>
+
+
+      <!-- JOURNEY DETAILS -->
+
+      <div class="journey-details">
+
+        <div>
+
+          <h3>{{ booking.journey_date | date:'dd MMM yyyy' }}</h3>
+
+          <p>Journey Date</p>
+
+        </div>
+
+        <div>
+
+          <h3>{{ booking.travel_class }}</h3>
+
+          <p>Travel Class</p>
+
+        </div>
+
+        <div>
+
+          <h3>₹{{ booking.total_fare }}</h3>
+
+          <p>Total Fare</p>
+
+        </div>
+
+      </div>
+
+
+      <!-- PNR DETAILS -->
+
+      <div class="pnr-section">
+
+        <div>
+
+          <span>PNR Number</span>
+
+          <h3>{{ booking.pnr }}</h3>
+
+        </div>
+
+        <button
+          class="pnr-btn"
+          (click)="viewPNR(booking.pnr)">
+
+          View Ticket
+
+        </button>
+
+      </div>
+
+
+      <!-- EXPAND PASSENGERS -->
+
+      <button
+        class="details-btn"
+        (click)="toggleDetails(booking.booking_id)">
+
+        {{
+          expandedBookingId === booking.booking_id
+            ? 'Hide Passenger Details ▲'
+            : 'View Passenger Details ▼'
+        }}
+
+      </button>
+
+
+      <div
+        class="passenger-details"
+        *ngIf="expandedBookingId === booking.booking_id">
+
+        <h4>Passenger Information</h4>
+
+        <div
+          class="passenger-row"
+          *ngFor="let passenger of booking.passengers">
+
+          <div>
+
+            <strong>{{ passenger.name }}</strong>
+
+            <p>
+              Age: {{ passenger.age }} |
+              Gender: {{ passenger.gender }}
+            </p>
+
+          </div>
+
+          <div>
+
+            <span>Seat Number</span>
+
+            <strong>
+              {{ passenger.seat_number || 'Not Assigned' }}
+            </strong>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

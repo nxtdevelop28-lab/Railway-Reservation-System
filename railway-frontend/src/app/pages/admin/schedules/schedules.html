@@ -1,0 +1,129 @@
+
+<div class="management-container">
+
+  <h2>Schedule Management</h2>
+
+  <div class="management-card">
+
+    <h3>Generate Train Schedules</h3>
+
+    <label>Select Train</label>
+
+    <select
+      name="trainId"
+      [(ngModel)]="trainId">
+
+      <option [ngValue]="null">Select Train</option>
+
+      <option
+        *ngFor="let train of trains"
+        [ngValue]="train.train_id">
+
+        {{ train.train_number }} - {{ train.train_name }}
+
+      </option>
+
+    </select>
+
+
+  <h3>Train Running Days</h3>
+
+  <div class="running-days">
+
+    <label
+      class="day-option"
+      *ngFor="let day of runningDays">
+
+      <input
+        type="checkbox"
+        [(ngModel)]="day.selected"
+        [name]="'day_' + day.value"
+      />
+
+      {{ day.name }}
+
+    </label>
+
+  </div>
+
+
+    <label>Start Date</label>
+
+    <input
+      type="date"
+      name="startDate"
+      [(ngModel)]="startDate"
+    />
+
+    <label>End Date</label>
+
+    <input
+      type="date"
+      name="endDate"
+      [(ngModel)]="endDate"
+    />
+
+    <h3>Travel Classes</h3>
+
+    <div *ngFor="let c of classes">
+
+      <label class="class-row">
+
+        <input
+          type="checkbox"
+          [(ngModel)]="c.selected"
+          [name]="'class_' + c.code"
+        />
+
+        {{ c.code }}
+
+        <span>Capacity</span>
+
+        <input
+          type="number"
+          [(ngModel)]="c.capacity"
+          [name]="'capacity_' + c.code"
+          min="1"
+          max="1000"
+        />
+
+        <span>Fare ₹</span>
+
+        <input
+          type="number"
+          [(ngModel)]="c.fare"
+          [name]="'fare_' + c.code"
+          min="1"
+        />
+
+      </label>
+
+    </div>
+
+    <button (click)="generate()">
+      Generate Schedules
+    </button>
+
+    <p class="error" *ngIf="error">{{ error }}</p>
+
+    <div *ngIf="result" class="success">
+
+      <h3>Schedules Created Successfully</h3>
+
+      <p>Train ID: {{ result.train_id }}</p>
+
+      <p>Created: {{ result.created_count }}</p>
+
+      <p>Dates:</p>
+
+      <ul>
+        <li *ngFor="let date of result.created_dates">
+          {{ date }}
+        </li>
+      </ul>
+
+    </div>
+
+  </div>
+
+</div>

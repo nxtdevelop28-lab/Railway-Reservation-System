@@ -1,0 +1,132 @@
+
+<div class="management-container">
+
+  <h2>Train Route Management</h2>
+
+  <div class="management-card">
+
+    <h3>Select Train</h3>
+
+    <select
+      name="trainId"
+      [(ngModel)]="trainId"
+      (ngModelChange)="loadRoutes()">
+
+      <option [ngValue]="null">Select Train</option>
+      <option
+        *ngFor="let train of trains"
+        [ngValue]="train.train_id">
+
+        {{ train.train_number }} - {{ train.train_name }}
+
+      </option>
+
+    </select>
+
+  </div>
+
+  <div class="management-card" *ngIf="trainId">
+
+    <h3>Add Route Stop</h3>
+
+    <label>Station</label>
+
+    <select
+      name="stationId"
+      [(ngModel)]="stationId">
+
+      <option [ngValue]="null">Select Station</option>
+
+      <option
+        *ngFor="let station of stations"
+        [ngValue]="station.station_id">
+
+        {{ station.station_code }} - {{ station.station_name }}
+
+      </option>
+
+    </select>
+
+    <label>Stop Number</label>
+
+    <input
+      type="number"
+      name="stopNumber"
+      [(ngModel)]="stopNumber"
+      min="1"
+    />
+
+    <label>Journey Day</label>
+
+    <input
+      type="number"
+      name="dayNumber"
+      [(ngModel)]="dayNumber"
+      min="1"
+    />
+
+    <label>Arrival Time</label>
+
+    <input
+      type="time"
+      name="arrivalTime"
+      [(ngModel)]="arrivalTime"
+    />
+
+    <label>Departure Time</label>
+
+    <input
+      type="time"
+      name="departureTime"
+      [(ngModel)]="departureTime"
+    />
+
+    <button (click)="addStop()">Add Route Stop</button>
+
+  </div>
+
+  <p class="error" *ngIf="error">{{ error }}</p>
+  <p class="success" *ngIf="message">{{ message }}</p>
+
+  <div class="management-card" *ngIf="trainId">
+
+    <h3>Configured Route</h3>
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Stop</th>
+          <th>Station ID</th>
+          <th>Arrival</th>
+          <th>Departure</th>
+          <th>Day</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let stop of routeStops">
+
+          <td>{{ stop.stop_number }}</td>
+          <td>{{ stop.station_id }}</td>
+          <td>{{ stop.arrival_time || '-' }}</td>
+          <td>{{ stop.departure_time || '-' }}</td>
+          <td>{{ stop.day_number }}</td>
+
+          <td>
+            <button (click)="deleteStop(stop.route_id)">
+              Delete
+            </button>
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

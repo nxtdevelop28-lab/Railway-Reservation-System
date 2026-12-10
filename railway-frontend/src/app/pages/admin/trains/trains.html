@@ -1,0 +1,89 @@
+
+<div class="management-container">
+
+  <h2>Train Management</h2>
+
+  <div class="management-card">
+
+    <h3>Add New Train</h3>
+
+    <form (ngSubmit)="addTrain()">
+
+      <label>Train Number</label>
+
+      <input
+        name="trainNumber"
+        [(ngModel)]="trainNumber"
+        required
+        placeholder="Example: 12657"
+      />
+
+      <label>Train Name</label>
+
+      <input
+        name="trainName"
+        [(ngModel)]="trainName"
+        required
+        placeholder="Enter train name"
+      />
+
+      <button type="submit">
+        Add Train
+      </button>
+
+    </form>
+  </div>
+  <button type="button" class="add-refresh-btn" (click)="loadTrains()">
+    Refresh
+  </button>
+
+  <p class="error" *ngIf="error">{{ error }}</p>
+  <p class="success" *ngIf="success">{{ success }}</p>
+
+  <div class="management-card">
+
+    <h3>Train List</h3>
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Train ID</th>
+          <th>Train Number</th>
+          <th>Train Name</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let train of trains">
+
+          <td>{{ train.train_id }}</td>
+
+          <td>{{ train.train_number }}</td>
+
+          <td>{{ train.train_name }}</td>
+
+          <td>
+           {{ train.is_active ? 'Active' : 'Inactive' }}
+          </td>
+          
+          <td>
+           <button
+             (click)="toggleTrainStatus(train.train_id, train.is_active)">
+          
+             {{ train.is_active ? 'Deactivate' : 'Activate' }}
+          
+           </button>
+          </td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

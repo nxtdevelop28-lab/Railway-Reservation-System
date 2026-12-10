@@ -1,0 +1,93 @@
+
+<div class="management-container">
+
+  <h2>Station Management</h2>
+
+  <div class="management-card">
+
+    <h3>Add Station</h3>
+
+    <form (ngSubmit)="addStation()">
+
+      <label>Station Code</label>
+      <input
+        name="station_code"
+        [(ngModel)]="station_code"
+        required
+        placeholder="MAS"
+      />
+
+      <label>Station Name</label>
+      <input
+        name="station_name"
+        [(ngModel)]="station_name"
+        required
+      />
+
+      <label>City</label>
+      <input
+        name="city"
+        [(ngModel)]="city"
+        required
+      />
+
+      <label>State</label>
+      <input
+        name="state"
+        [(ngModel)]="state"
+        required
+      />
+
+      <button type="submit">Add Station</button>
+
+    </form>
+
+  </div>
+     <button type="button" class="add-refresh-btn" (click)="loadStations()">
+      Refresh
+    </button>
+
+  <p class="success" *ngIf="message">{{ message }}</p>
+  <p class="error" *ngIf="error">{{ error }}</p>
+
+  <div class="management-card">
+
+    <h3>Station List</h3>
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Code</th>
+          <th>Station Name</th>
+          <th>City</th>
+          <th>State</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let station of stations">
+
+          <td>{{ station.station_code }}</td>
+          <td>{{ station.station_name }}</td>
+          <td>{{ station.city }}</td>
+          <td>{{ station.state }}</td>
+
+          <td>
+            <button
+              (click)="deleteStation(station.station_id)">
+              Delete
+            </button>
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

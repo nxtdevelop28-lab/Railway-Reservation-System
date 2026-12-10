@@ -1,0 +1,114 @@
+
+<div class="pnr-container">
+
+  <div class="pnr-search-card">
+
+    <h2>Check PNR Status</h2>
+
+    <p>Enter your PNR number to check your booking details.</p>
+
+    <div class="search-form">
+
+      <input
+        type="text"
+        name="pnr"
+        [(ngModel)]="pnr"
+        placeholder="Enter PNR Number"
+        maxlength="20"
+        (keyup.enter)="searchPNR()"
+      />
+
+      <button
+        type="button"
+        (click)="searchPNR()"
+        [disabled]="loading">
+
+        {{ loading ? 'Checking...' : 'Check Status' }}
+
+      </button>
+
+    </div>
+
+    <p class="error-message" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </p>
+
+  </div>
+
+  <div class="booking-result" *ngIf="booking">
+
+    <div class="result-header">
+
+      <h2>Booking Details</h2>
+
+      <span [ngClass]="getStatusClass()">
+        {{ booking.booking_status }}
+      </span>
+    </div>
+
+    <div class="booking-info">
+
+      <div>
+        <span>PNR Number</span>
+        <strong>{{ booking.pnr }}</strong>
+      </div>
+      <div>
+        <span>Travel Class</span>
+        <strong>{{ booking.travel_class }}</strong>
+      </div>
+
+      <div>
+        <span>Total Fare</span>
+        <strong>₹{{ booking.total_fare }}</strong>
+      </div>
+
+      <div>
+        <span>Train Name</span>
+        <strong>{{ booking.train_name }}</strong>
+      </div>
+
+    </div>
+
+    <h3>Passenger Details</h3>
+    <div class="table-container">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>No.</th>
+            <th>Passenger Name</th>
+            <th>Age</th>
+            <th>Gender</th>
+            <th>Seat Number</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr
+            *ngFor="let passenger of booking.passengers; let i = index">
+
+            <td>{{ i + 1 }}</td>
+
+            <td>{{ passenger.name }}</td>
+
+            <td>{{ passenger.age }}</td>
+
+            <td>{{ passenger.gender }}</td>
+
+            <td>
+              {{ passenger.seat_number || 'Not Assigned' }}
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>
