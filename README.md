@@ -38,7 +38,7 @@ pip install -r requirements.txt
 uvicorn app.main:app --reload --port 8001
 ```
 
-API docs: http://127.0.0.1:8001/docs
+API docs: https://railway-ticket-booking-api.onrender.com/docs
 
 ## Frontend setup (open a second terminal)
 

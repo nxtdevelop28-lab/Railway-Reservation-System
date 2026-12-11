@@ -21,12 +21,13 @@ app = FastAPI(
 )
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:4201"],
+    allow_origins=["https://railease-bay.vercel.app", "http://localhost:4200"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"]
 )
 app.include_router(auth.router)
+
 app.include_router(trains.router)
 app.include_router(bookings.router)
 app.include_router(public_stations.router)
