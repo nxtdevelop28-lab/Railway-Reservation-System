@@ -24,7 +24,7 @@ export interface AuthResponse {
 })
 export class AuthService {
 
-  private apiUrl = 'http://127.0.0.1:8001/api/auth';
+  private apiUrl = 'https://railway-ticket-booking-api.onrender.com/api/auth';
   private isBrowser: boolean;
 
   constructor(

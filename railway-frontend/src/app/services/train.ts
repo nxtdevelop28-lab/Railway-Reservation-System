@@ -56,7 +56,7 @@ export interface TrainSearchResult {
 })
 export class TrainService {
 
-  private apiUrl = 'http://127.0.0.1:8001/api';
+  private apiUrl = 'https://railway-ticket-booking-api.onrender.com/api';
 
   constructor(private http: HttpClient) {}
 

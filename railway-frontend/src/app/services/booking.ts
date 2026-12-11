@@ -67,7 +67,7 @@ export interface PnrResponse {
 })
 export class BookingService {
 
-  private apiUrl = 'http://127.0.0.1:8001/api/bookings';
+  private apiUrl = 'https://railway-ticket-booking-api.onrender.com/api/bookings';
 
   constructor(private http: HttpClient) {}
 

@@ -8,7 +8,7 @@ import { Observable } from 'rxjs';
 })
 export class AdminService {
 
-  private api = 'http://127.0.0.1:8001/api/admin';
+  private api = 'https://railway-ticket-booking-api.onrender.com/api/admin';
 
   constructor(private http: HttpClient) {}
 
