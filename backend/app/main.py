@@ -1,22 +1,18 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from .routers import auth   
-from .database import Base, engine
-from . import models
-from .routers import stations
-from .routers import trains, bookings
-from .routers import public_stations
+
 from .routers import (
     auth,
-    trains,
     bookings,
+    public_stations,
+    routes,
+    schedules,
     stations,
     train_management,
-    routes,
-    schedules
+    trains,
 )
 
-Base.metadata.create_all(bind=engine)
+# Base.metadata.create_all(bind=engine)
 
 app = FastAPI(
     title="Railway Reservation API",

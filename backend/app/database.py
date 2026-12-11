@@ -1,3 +1,4 @@
+
 import os
 
 from dotenv import load_dotenv
@@ -8,9 +9,16 @@ load_dotenv()
 
 DATABASE_URL = os.getenv("DATABASE_URL")
 
+if not DATABASE_URL:
+    raise ValueError("DATABASE_URL environment variable is not configured")
+
+# Use SQLAlchemy with PostgreSQL and Psycopg 3
 engine = create_engine(
     DATABASE_URL,
-    pool_pre_ping=True
+    pool_pre_ping=True,
+    pool_size=5,
+    max_overflow=2,
+    connect_args={"sslmode": "require"}
 )
 
 SessionLocal = sessionmaker(

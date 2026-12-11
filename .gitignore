@@ -7,6 +7,7 @@
 venv/
 __pycache__/
 *.py[cod]
+.pytest_cache/
 
 # Node / Angular
 node_modules/
@@ -14,6 +15,12 @@ node_modules/
 dist/
 coverage/
 
+# Local database backups
+backend/database_backup/
+backend/migration_backup/
+
 # OS / editor
 .DS_Store
 Thumbs.db
+.idea/
+.vscode/
