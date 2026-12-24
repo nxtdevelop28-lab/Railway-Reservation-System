@@ -1,4 +1,5 @@
 
+import { API_URL } from '../api';
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -67,7 +68,7 @@ export interface PnrResponse {
 })
 export class BookingService {
 
-  private apiUrl = 'https://railway-ticket-booking-api.onrender.com/api/bookings';
+  private apiUrl = `${API_URL}/bookings`;
 
   constructor(private http: HttpClient) {}
 
