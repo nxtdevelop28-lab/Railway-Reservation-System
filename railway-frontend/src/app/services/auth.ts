@@ -1,4 +1,5 @@
 
+import { API_URL } from '../api';
 import { Injectable, Inject, PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
@@ -24,7 +25,7 @@ export interface AuthResponse {
 })
 export class AuthService {
 
-  private apiUrl = 'https://railway-ticket-booking-api.onrender.com/api/auth';
+  private apiUrl = `${API_URL}/auth`;
   private isBrowser: boolean;
 
   constructor(

@@ -1,4 +1,5 @@
 
+import { API_URL } from '../api';
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -8,7 +9,7 @@ import { Observable } from 'rxjs';
 })
 export class AdminService {
 
-  private api = 'https://railway-ticket-booking-api.onrender.com/api/admin';
+  private api = `${API_URL}/admin`;
 
   constructor(private http: HttpClient) {}
 
